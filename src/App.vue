@@ -1,30 +1,44 @@
-<script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+<script setup>
+import { ref } from "vue";
+const name = ref("");
+
+const participants = ref ([]);
+
+
+const addParticipant = () => {
+   if (name.value.trim() !== "") {
+    participants.value.push(name.value);
+    name.value = "";
+   }
+};
 </script>
 
 <template>
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="/vite.svg" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://vuejs.org/" target="_blank">
-      <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-    </a>
+  <div class="assignment-container">
+    <h2>รายชื่อผู้เข้าร่วมกิจกรรม</h2>
+    <input v-model="name" placeholder="กรอกชื่อผู้เข้าร่วม" />
+    <button @click="addParticipant">เพิ่มชื่อ</button>
+
+    <div class="participant-list">
+      <p v-if="participants.length === 0">ยังไม่มีผู้เข้าร่วม</p>
+      <ul v-else>
+        <li v-for="(participant ,index) in participants" :key="index">
+          {{ participant }}
+        </li>
+      </ul>
+    </div>
   </div>
-  <HelloWorld msg="Vite + Vue" />
 </template>
 
 <style scoped>
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+.assignment-container {
+  max-width: 400px;
+  margin: auto;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f9f9f9;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
+button {
+  margin-left: 8px;
 }
 </style>
